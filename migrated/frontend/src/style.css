@@ -1,0 +1,128 @@
+/*
+  Estilos propios del catálogo (migrado a PrimeVue + PrimeFlex).
+  Ya NO contiene reglas de Bootstrap. Aquí solo viven:
+    - variables de marca,
+    - el contenedor responsivo (.layout-container),
+    - utilidades de marca reutilizadas en varias vistas
+      (.section-title, .price-tag, .img-placeholder, .product-image),
+    - pequeños ajustes tipográficos sobre los componentes de PrimeVue.
+  La distribución, alineación y espaciado se resuelven con PrimeFlex.
+*/
+
+:root {
+  --gold: #b8960c;
+  --gold-light: #d4af37;
+  --dark: #1a1a1a;
+  --surface-warm: #f8f7f4;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--surface-warm);
+  color: #333;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+/* PrimeVue usa su propia variable de fuente: la alineamos a la de marca. */
+:root {
+  --p-font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ----- Contenedor responsivo (sustituye a .container de Bootstrap) ----- */
+.layout-container {
+  width: 100%;
+  max-width: 1140px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* ----- Utilidades de marca reutilizables ----- */
+.section-title {
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #8a8378;
+  margin: 0;
+}
+
+.price-tag {
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+
+.product-image {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  padding: 1rem;
+  background: #fafafa;
+}
+
+.img-placeholder {
+  height: 220px;
+  background: #f0ece4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbb9a0;
+  font-size: 2rem;
+}
+
+/* Marca / navbar */
+.brand-mark {
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: var(--dark);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Tarjeta de categoría/producto: realce dorado al pasar el cursor */
+.hover-gold {
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+}
+.hover-gold:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  border-color: var(--gold-light) !important;
+}
+
+/* Enlaces dentro del catálogo */
+a.plain-link {
+  text-decoration: none;
+  color: inherit;
+}
+a.plain-link:hover {
+  color: var(--gold);
+}
+
+/* Footer */
+.app-footer {
+  background: var(--dark);
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+/* Pie de menubar: fondo claro y borde sutil para look editorial */
+.p-menubar {
+  background: #ffffff;
+  border-radius: 0;
+}
+
+/* La imagen de detalle de producto */
+.detail-image {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  background: #fafafa;
+  padding: 2rem;
+}
